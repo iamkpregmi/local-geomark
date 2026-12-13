@@ -1,0 +1,77 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import 'leaflet/dist/leaflet.css';
+@import '@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css';
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #f5f7fa; }
+button, input, textarea { font: inherit; }
+
+app-geomark .measurement-card { position:absolute; z-index:500; left:13px; bottom:13px; display:grid; grid-template-columns:1fr auto; gap:3px 18px; min-width:240px; padding:10px 11px; background:#fffffff2; border:1px solid #cbdbe8; border-radius:8px; box-shadow:0 3px 12px #102a4330; color:#405269; font-size:12px; }
+app-geomark .measurement-card b { color:#1769aa; } app-geomark .measurement-card strong { grid-column:1; color:#172b42; font-size:14px; } app-geomark .measurement-card small { grid-column:1; color:#6b7a8e; } app-geomark .measurement-card .icon-btn { grid-column:2; grid-row:1 / span 3; align-self:center; } app-geomark .dark-mode .measurement-card { background:#17212bf2; border-color:#3d5268; color:#c9d7e5; } app-geomark .dark-mode .measurement-card strong { color:#f2f7fc; }
+
+.geomark-basemap-picker {
+  position: relative;
+}
+.geomark-basemap-toggle {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 5px;
+  background: #fff;
+  color: #1769aa;
+  box-shadow: 0 1px 7px rgba(16, 42, 67, .28);
+  cursor: pointer;
+  font-size: 17px;
+}
+.geomark-basemap-options {
+  display: none;
+  gap: 5px;
+  position: absolute;
+  bottom: 0;
+  left: 40px;
+  padding: 5px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 1px 7px rgba(16, 42, 67, .25);
+}
+.geomark-basemap-picker.is-open .geomark-basemap-options { display: flex; }
+.geomark-basemap-picker.is-open .geomark-basemap-toggle { background: #1769aa; color: #fff; }
+.geomark-basemap-option::after {
+  content: attr(title);
+  display: block;
+  margin-top: 35px;
+  padding-top: 2px;
+  color: #334155;
+  font: 600 8px/1 sans-serif;
+  text-shadow: 0 1px #fff;
+}
+.geomark-basemap-option {
+  width: 45px;
+  height: 47px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background-position: center;
+  background-size: 45px 34px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.geomark-basemap-option:hover, .geomark-basemap-option.active { border-color: #1769aa; }
+
+.geomark-selected-tooltip {
+  border: 2px solid #facc15;
+  border-radius: 5px;
+  background: #111827;
+  color: #fff;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, .35);
+  font-weight: 700;
+}
+.geomark-selected-tooltip::before { border-top-color: #facc15; }
+.geomark-selected-marker { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #facc15); transform-origin: bottom center; animation: geomark-marker-pulse 1.35s ease-in-out infinite; }
+@keyframes geomark-marker-pulse { 50% { filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 13px #facc15); } }
+
+app-geomark .workspace.left-collapsed { grid-template-columns:38px 1fr 300px; } app-geomark .workspace.right-collapsed { grid-template-columns:280px 1fr 38px; } app-geomark .workspace.left-collapsed.right-collapsed { grid-template-columns:38px 1fr 38px; } app-geomark .is-collapsed { overflow:hidden; padding:0; display:grid; place-items:start center; } app-geomark .is-collapsed > :not(.collapsed-sidebar-button) { display:none; } app-geomark .collapsed-sidebar-button { display:none; } app-geomark .is-collapsed .collapsed-sidebar-button { display:grid; place-items:center; width:100%; height:48px; border:0; border-bottom:1px solid #dbe5ee; background:#fff; color:#1769aa; font-size:18px; } app-geomark .dark-mode .is-collapsed .collapsed-sidebar-button { background:#17212b; color:#b9dbf4; border-color:#3d5268; }
+app-geomark .toolbar-menu { position:relative; } app-geomark .toolbar-menu summary { list-style:none; cursor:pointer; } app-geomark .toolbar-menu summary::-webkit-details-marker { display:none; } app-geomark .toolbar-menu-list { position:absolute; z-index:1500; top:calc(100% + 6px); right:0; min-width:168px; padding:5px; border:1px solid #dce5ed; border-radius:8px; background:#fff; box-shadow:0 8px 22px rgba(16,42,67,.18); } app-geomark .toolbar-menu-list button { display:flex; align-items:center; gap:8px; width:100%; padding:8px 9px; border:0; border-radius:5px; background:transparent; color:#35465a; text-align:left; font-size:12px; font-weight:600; } app-geomark .toolbar-menu-list button:hover { background:#edf5fc; color:#1769aa; } app-geomark .dark-mode .toolbar-menu-list { background:#17212b; border-color:#3d5268; } app-geomark .dark-mode .toolbar-menu-list button { color:#dce8f3; } app-geomark .dark-mode .toolbar-menu-list button:hover { background:#29455f; }
+app-geomark .new-project-icon { background:#e8f4fd; color:#1769aa; }
+app-geomark .toolbar-menu-list .menu-danger { color:#c53030; } app-geomark .toolbar-menu-list .menu-danger:hover { background:#fff1f2; color:#b91c1c; }
